@@ -11,8 +11,8 @@ using VAuto;
 
 namespace VAuto.Announcement
 {
-    [BepInPlugin(MyPluginInfo.GUID, MyPluginInfo.NAME, MyPluginInfo.VERSION)]
-    [BepInDependency("gg.coyote.VAutomationCore", "1.0.0")]
+    [BepInPlugin("gg.coyote.VAutoannounce", "VAuto Announcement", "1.0.1")]
+    [BepInDependency("gg.coyote.VAutomationCore", "1.0.1")]
     [BepInDependency("gg.deca.VampireCommandFramework", "0.10.4")]
     [BepInProcess("VRisingServer.exe")]
     public class Plugin : BasePlugin
@@ -96,8 +96,11 @@ namespace VAuto.Announcement
                     return;
                 }
 
+                _harmony = new Harmony(MyPluginInfo.GUID);
+
                 // Register commands
                 CommandRegistry.RegisterAll();
+                LogStartupSummary();
 
                 // Start hot-reload monitoring if enabled
                 if (HotReloadEnabled?.Value == true)
@@ -229,6 +232,14 @@ namespace VAuto.Announcement
             {
                 Log.LogError($"[VAutoannounce] Error checking configuration changes: {ex.Message}");
             }
+        }
+
+        private static void LogStartupSummary()
+        {
+            Log.LogInfo("[VAutoannounce] Startup Summary:");
+            Log.LogInfo($"[VAutoannounce]   Config(CFG): {Path.Combine(Paths.ConfigPath, "VAuto.Announcement.cfg")}");
+            Log.LogInfo($"[VAutoannounce]   Config(JSON): {_configPath}");
+            Log.LogInfo("[VAutoannounce]   Command Roots: announce");
         }
 
         #region Public Configuration Accessors

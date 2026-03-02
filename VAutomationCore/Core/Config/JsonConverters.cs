@@ -102,6 +102,53 @@ namespace VAutomationCore.Core.Config
     }
 
     /// <summary>
+    /// JSON converter for Unity.Mathematics.int2 type.
+    /// Serializes as an array [x, y].
+    /// </summary>
+    public class Int2JsonConverter : JsonConverter<int2>
+    {
+        public override int2 Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType != JsonTokenType.StartArray)
+            {
+                throw new JsonException($"Expected StartArray token, got {reader.TokenType}");
+            }
+
+            var x = 0;
+            var y = 0;
+            var index = 0;
+
+            while (reader.Read())
+            {
+                if (reader.TokenType == JsonTokenType.EndArray)
+                {
+                    break;
+                }
+
+                if (reader.TokenType == JsonTokenType.Number)
+                {
+                    switch (index)
+                    {
+                        case 0: x = reader.GetInt32(); break;
+                        case 1: y = reader.GetInt32(); break;
+                    }
+                    index++;
+                }
+            }
+
+            return new int2(x, y);
+        }
+
+        public override void Write(Utf8JsonWriter writer, int2 value, JsonSerializerOptions options)
+        {
+            writer.WriteStartArray();
+            writer.WriteNumberValue(value.x);
+            writer.WriteNumberValue(value.y);
+            writer.WriteEndArray();
+        }
+    }
+
+    /// <summary>
     /// JSON converter for Unity.Mathematics.quaternion type.
     /// Serializes as an array [x, y, z, w].
     /// </summary>

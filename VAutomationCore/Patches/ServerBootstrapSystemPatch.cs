@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using ProjectM;
 using Unity.Entities;
+using VAutomationCore.Core.Events;
 using VAutomationCore.Core.Logging;
 
 namespace VAutomationCore.Patches
@@ -30,7 +31,8 @@ namespace VAutomationCore.Patches
                 {
                     _hasStarted = true;
                     OnServerStarted?.Invoke(__instance, EventArgs.Empty);
-                    CoreLogger.LogInfo("Server bootstrap started");
+                    TypedEventBus.Publish(new ServerStartedEvent());
+                    CoreLogger.LogInfoStatic("Server bootstrap started");
                 }
 
                 // Check if world is ready (systems are initialized)
@@ -38,7 +40,8 @@ namespace VAutomationCore.Patches
                 {
                     _isReady = true;
                     OnWorldReady?.Invoke(__instance, EventArgs.Empty);
-                    CoreLogger.LogInfo("World is ready - all systems initialized");
+                    TypedEventBus.Publish(new WorldReadyEvent());
+                    CoreLogger.LogInfoStatic("World is ready - all systems initialized");
                 }
             }
             catch (Exception ex)
@@ -72,7 +75,8 @@ namespace VAutomationCore.Patches
             try
             {
                 OnWorldInitialized?.Invoke(__instance, EventArgs.Empty);
-                CoreLogger.LogInfo("WorldBootstrapSystem.Initialize completed");
+                TypedEventBus.Publish(new WorldInitializedEvent());
+                CoreLogger.LogInfoStatic("WorldBootstrapSystem.Initialize completed");
             }
             catch (Exception ex)
             {

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "bluelock.zones",
+  "description": "Migrated zone flows from Bluelock config/flows/*.json",
+  "migratedFrom": [
+    "Bluelock/config/flows/A1.json",
+    "Bluelock/config/flows/B1.json",
+    "Bluelock/config/flows/T3.json",
+    "Bluelock/config/flows/ZoneDefault.json"
+  ],
+  "flows": {
+    "A1.enter": {
+      "description": "Arena Zone 1 - Enter flow (migrated from A1.json onEnter)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": true },
+        { "action": "snapshot_save", "continueOnFailure": true },
+        { "action": "zone_enter_message", "continueOnFailure": true },
+        { "action": "apply_kit", "continueOnFailure": true },
+        { "action": "teleport_enter", "continueOnFailure": true },
+        { "action": "apply_templates", "continueOnFailure": true },
+        { "action": "apply_abilities", "continueOnFailure": true },
+        { "action": "integration_events_enter", "continueOnFailure": true },
+        { "action": "announce_enter", "continueOnFailure": true }
+      ]
+    },
+    "A1.exit": {
+      "description": "Arena Zone 1 - Exit flow (migrated from A1.json onExit)",
+      "steps": [
+        { "action": "zone_exit_message", "continueOnFailure": true },
+        { "action": "restore_kit_snapshot", "continueOnFailure": true },
+        { "action": "restore_abilities", "continueOnFailure": true },
+        { "action": "teleport_return", "continueOnFailure": false },
+        { "action": "integration_events_exit", "continueOnFailure": true }
+      ]
+    },
+    "A1.must": {
+      "description": "Arena Zone 1 - Must execute flow (migrated from A1.json mustFlows)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": false }
+      ]
+    },
+    "B1.enter": {
+      "description": "Boss Zone 1 - Enter flow (migrated from B1.json onEnter)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": true },
+        { "action": "snapshot_save", "continueOnFailure": true },
+        { "action": "zone_enter_message", "continueOnFailure": true },
+        { "action": "apply_kit", "continueOnFailure": true },
+        { "action": "teleport_enter", "continueOnFailure": true },
+        { "action": "boss_enter", "continueOnFailure": true },
+        { "action": "integration_events_enter", "continueOnFailure": true },
+        { "action": "announce_enter", "continueOnFailure": true }
+      ]
+    },
+    "B1.exit": {
+      "description": "Boss Zone 1 - Exit flow (migrated from B1.json onExit)",
+      "steps": [
+        { "action": "zone_exit_message", "continueOnFailure": true },
+        { "action": "restore_kit_snapshot", "continueOnFailure": true },
+        { "action": "restore_abilities", "continueOnFailure": true },
+        { "action": "boss_exit", "continueOnFailure": true },
+        { "action": "teleport_return", "continueOnFailure": false },
+        { "action": "integration_events_exit", "continueOnFailure": true }
+      ]
+    },
+    "B1.must": {
+      "description": "Boss Zone 1 - Must execute flow (migrated from B1.json mustFlows)",
+      "steps": [
+        { "action": "boss_enter", "continueOnFailure": false }
+      ]
+    },
+    "T3.enter": {
+      "description": "Template Zone 3 - Enter flow (migrated from T3.json onEnter)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": true },
+        { "action": "snapshot_save", "continueOnFailure": true },
+        { "action": "zone_enter_message", "continueOnFailure": true },
+        { "action": "apply_kit", "continueOnFailure": true },
+        { "action": "apply_templates", "continueOnFailure": false },
+        { "action": "apply_abilities", "continueOnFailure": true },
+        { "action": "integration_events_enter", "continueOnFailure": true }
+      ]
+    },
+    "T3.exit": {
+      "description": "Template Zone 3 - Exit flow (migrated from T3.json onExit)",
+      "steps": [
+        { "action": "zone_exit_message", "continueOnFailure": true },
+        { "action": "restore_kit_snapshot", "continueOnFailure": true },
+        { "action": "restore_abilities", "continueOnFailure": true },
+        { "action": "teleport_return", "continueOnFailure": false },
+        { "action": "integration_events_exit", "continueOnFailure": true }
+      ]
+    },
+    "T3.must": {
+      "description": "Template Zone 3 - Must execute flow (migrated from T3.json mustFlows)",
+      "steps": [
+        { "action": "apply_templates", "continueOnFailure": false }
+      ]
+    },
+    "1.enter": {
+      "description": "Default Zone - Enter flow (migrated from ZoneDefault.json onEnter)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": true },
+        { "action": "snapshot_save", "continueOnFailure": true },
+        { "action": "zone_enter_message", "continueOnFailure": true },
+        { "action": "apply_kit", "continueOnFailure": true },
+        { "action": "teleport_enter", "continueOnFailure": true },
+        { "action": "apply_templates", "continueOnFailure": true },
+        { "action": "apply_abilities", "continueOnFailure": true },
+        { "action": "player_tag", "continueOnFailure": true },
+        { "action": "boss_enter", "continueOnFailure": true },
+        { "action": "integration_events_enter", "continueOnFailure": true },
+        { "action": "announce_enter", "continueOnFailure": true }
+      ]
+    },
+    "1.exit": {
+      "description": "Default Zone - Exit flow (migrated from ZoneDefault.json onExit)",
+      "steps": [
+        { "action": "zone_exit_message", "continueOnFailure": true },
+        { "action": "restore_kit_snapshot", "continueOnFailure": true },
+        { "action": "restore_abilities", "continueOnFailure": true },
+        { "action": "boss_exit", "continueOnFailure": true },
+        { "action": "player_tag", "continueOnFailure": true },
+        { "action": "teleport_return", "continueOnFailure": false },
+        { "action": "integration_events_exit", "continueOnFailure": true }
+      ]
+    },
+    "ZoneDefault.must": {
+      "description": "Default Zone - Must execute flow (migrated from ZoneDefault.json mustFlows)",
+      "steps": [
+        { "action": "capture_return_position", "continueOnFailure": false }
+      ]
+    }
+  }
+}

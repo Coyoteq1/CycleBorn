@@ -1,4 +1,5 @@
 using VAuto.Announcement;
+using VAutomationCore.Core.Services;
 
 namespace VAuto.Core.Services
 {
@@ -35,10 +36,16 @@ namespace VAuto.Core.Services
         /// </summary>
         public static void Broadcast(string message, NotifyType type = NotifyType.Info)
         {
+            if (string.IsNullOrWhiteSpace(message))
+            {
+                return;
+            }
+
             Plugin.Log.LogInfo($"[Announcement][BROADCAST][{type}] {message}");
-            
-            // TODO: Use ProjectM chat system for actual broadcasting
-            // Example: ProjectM.UserNameService.BroadcastChatMessage(message)
+            if (!GameActionService.TrySendSystemMessageToAll(message))
+            {
+                Plugin.Log.LogWarning("[Announcement] Broadcast transport failed; message was not sent to clients.");
+            }
         }
         
         /// <summary>
@@ -46,10 +53,16 @@ namespace VAuto.Core.Services
         /// </summary>
         public static void SendTo(ulong platformId, string message, NotifyType type = NotifyType.Info)
         {
+            if (platformId == 0 || string.IsNullOrWhiteSpace(message))
+            {
+                return;
+            }
+
             Plugin.Log.LogInfo($"[Announcement][To:{platformId}][{type}] {message}");
-            
-            // TODO: Use whisper/PM system
-            // Example: ProjectM.UserNameService.SendWhisper(platformId, message)
+            if (!GameActionService.TrySendSystemMessageToPlatformId(platformId, message))
+            {
+                Plugin.Log.LogWarning($"[Announcement] Direct message transport failed for platformId={platformId}.");
+            }
         }
         
         /// <summary>

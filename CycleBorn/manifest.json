@@ -1,0 +1,10 @@
+{
+    "name": "CycleBorn",
+    "version_number": "1.2.0",
+    "website_url": "https://github.com/Coyoteq1/Cycleborn",
+    "description": "Advanced player lifecycle management system for V Rising with arena entry/exit handling, state persistence, spellbook menu, and automated progression workflows.",
+    "dependencies": [
+        "deca-VampireCommandFramework-0.10.4",
+        "Coyoteq1-VAutomationCore-1.2.0"
+    ]
+}

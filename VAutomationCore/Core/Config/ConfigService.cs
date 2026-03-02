@@ -154,6 +154,7 @@ namespace VAutomationCore.Core.Config
                 {
                     new Float3JsonConverter(),
                     new Float2JsonConverter(),
+                    new Int2JsonConverter(),
                     new PrefabGuidJsonConverter(),
                     new QuaternionJsonConverter()
                 }

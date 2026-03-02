@@ -20,7 +20,7 @@ namespace VAuto.Announcement.Commands
         /// Main menu command for announcements configuration.
         /// Usage: /announce - Opens the main announcements menu
         /// </summary>
-        [Command("announce", description: "Open VAutoannounce configuration menu")]
+        [Command("announce menu", description: "Open VAutoannounce configuration menu")]
         public static void AnnounceMenu(ChatCommandContext ctx)
         {
             try

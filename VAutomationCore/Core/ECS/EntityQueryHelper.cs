@@ -31,15 +31,34 @@ namespace VAutomationCore.Core.ECS
             ComponentType[]? anyTypes = null,
             ComponentType[]? noneTypes = null)
         {
-            // Use EntityQueryDesc for complex queries
-            var desc = new EntityQueryDesc
-            {
-                All = allTypes,
-                Any = anyTypes,
-                None = noneTypes
-            };
+            // Use EntityQueryBuilder for complex queries
+            var builder = new EntityQueryBuilder(Allocator.Temp);
             
-            return em.CreateEntityQuery(desc);
+            if (allTypes != null && allTypes.Length > 0)
+            {
+                foreach (var ct in allTypes)
+                {
+                    builder = builder.AddAll(ct);
+                }
+            }
+            
+            if (anyTypes != null && anyTypes.Length > 0)
+            {
+                foreach (var ct in anyTypes)
+                {
+                    builder = builder.AddAny(ct);
+                }
+            }
+            
+            if (noneTypes != null && noneTypes.Length > 0)
+            {
+                foreach (var ct in noneTypes)
+                {
+                    builder = builder.AddNone(ct);
+                }
+            }
+            
+            return em.CreateEntityQuery(ref builder);
         }
         
         /// <summary>

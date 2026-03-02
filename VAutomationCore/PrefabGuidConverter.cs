@@ -7,7 +7,7 @@ using VAutomationCore.Core;
 
 namespace VAuto.Core
 {
-    internal static class PrefabGuidConverter
+    public static class PrefabGuidConverter
     {
         public static bool TryGetGuid(string prefabName, out PrefabGUID guid)
         {

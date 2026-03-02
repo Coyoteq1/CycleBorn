@@ -9,6 +9,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 using VAuto.Extensions;
+using VAutomationCore.Core.Services;
 
 namespace VAuto.Core.Services
 {
@@ -325,28 +326,14 @@ namespace VAuto.Core.Services
         {
             try
             {
-                var buffGuid = new PrefabGUID(buffId.Value);
-                
-                // Check if we can use the buff system
-                if (BuffSystem.Instance != null)
+                var buffGuid = new PrefabGUID(buffId);
+                if (GameActionService.TryApplyBuff(entity, buffGuid, 30f))
                 {
-                    BuffSystem.Instance.ApplyBuff(entity, buffGuid);
                     Plugin.Log.LogDebug($"[EntitySpawner] Applied buff {buffId} to entity");
+                    return;
                 }
-                else
-                {
-                    // Fallback: set buff component directly
-                    var buff = new Buff
-                    {
-                        BuffGuid = buffGuid,
-                        Duration = 30f,
-                        RemainingTime = 30f,
-                        StackCount = 1,
-                        IsActive = true
-                    };
-                    _entityManager.SetComponentData(entity, buff);
-                    Plugin.Log.LogDebug($"[EntitySpawner] Set buff {buffId} component on entity");
-                }
+
+                Plugin.Log.LogWarning($"[EntitySpawner] Failed applying buff {buffId} via GameActionService");
             }
             catch (Exception ex)
             {

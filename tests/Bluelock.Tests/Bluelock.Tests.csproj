@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.7.2" />
+    <PackageReference Include="xunit" Version="2.5.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(VAutoServerInteropPath)Unity.Mathematics.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(VAutoServerInteropPath)Il2Cppmscorlib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(VAutoServerRoot)\core\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(VAutoServerInteropPath)' != ''">
+    <None Include="$(VAutoServerInteropPath)Unity.Mathematics.dll" Link="Unity.Mathematics.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(VAutoServerInteropPath)Unity.Collections.dll" Link="Unity.Collections.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(VAutoServerInteropPath)Unity.Entities.dll" Link="Unity.Entities.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\\..\\VAutomationCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Bluelock\Services\GlowTileGeometry.cs">
+      <Link>GlowTileGeometry.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Bluelock\Models\ZoneDefinition.cs">
+      <Link>ZoneDefinition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Bluelock\Models\ZoneBorderConfig.cs">
+      <Link>ZoneBorderConfig.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Bluelock\Core\LifecycleActionToken.cs">
+      <Link>LifecycleActionToken.cs</Link>
+    </Compile>
+  </ItemGroup>
+
+</Project>
